@@ -5,7 +5,7 @@ import type { ExtensionAPI } from '@earendil-works/pi-coding-agent'
 // the result itself, at the moment of the third such script in a row.
 const READ = /\b(rg|grep|sed -n|cat|head|tail|ls|find|fd|git (show|log|diff|grep))\b|tools\.(read|definitions)\(/
 const AFTER = 3
-const NOTE = 'This is one more script in a row that makes one read. Put all the reads of a step in one script: whole functions and types by name with tools.definitions, and the other searches and files together in Promise.allSettled, with the reads that you will most likely need next.'
+const NOTE = "This is one more script in a row that makes one read. Put all the reads of a step in one script, with the reads that you will most likely need next, such as: const [defs, hits] = await Promise.allSettled([tools.definitions({ names: ['draw', 'Stage'] }), tools.bash({ command: 'rg -n -C 20 \"fn draw\" crates/render' })])"
 
 export default function (pi: ExtensionAPI) {
   let streak = 0

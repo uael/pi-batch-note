@@ -1,6 +1,6 @@
 {
   "name": "pi-batch-note",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Adds a note to the result of the third codemode script in a row that makes one read, so a Pi agent reads a whole step in one script.",
   "keywords": [
     "pi-package",
