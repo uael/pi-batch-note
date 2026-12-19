@@ -20,9 +20,12 @@ function directRead(code: string): boolean {
 }
 
 function oneSearch(command: string): boolean {
-  const search = command.trim().replace(/^cd\s+[^\s;&|]+\s*&&\s*/, '')
+  if (/[`]|\$\(/.test(command)) return false
+  const search = command.trim()
+    .replace(/'[^']*'|"(?:\\.|[^"\\])*"/g, 'arg')
+    .replace(/^cd\s+[^\s;&|]+\s*&&\s*/, '')
   return /^(rg|grep|sed -n|cat|head|tail|ls|find|fd|git (show|log|diff|grep))(?:\s|$)/.test(search)
-    && !/[;&\n>`]|\\n|\$\(|\|(?!\s*(?:head|tail|cut)\b)/.test(search)
+    && !/[;&\n>]|\\n|\|(?!\s*(?:head|tail|cut)\b)/.test(search)
 }
 
 function oneRead(details: unknown): boolean {

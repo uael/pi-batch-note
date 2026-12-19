@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import batchNote from './index.ts'
 
-const command = 'grep word file'
-const single = "return await tools.bash({command: 'grep word file'})"
+const command = 'cd . && git grep -E "word|other" file | head -40'
+const single = `return await tools.bash({command: '${command}'})`
 const bash = { name: 'bash', args: JSON.stringify({ command }) }
 
 function guard() {
