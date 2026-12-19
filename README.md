@@ -4,7 +4,7 @@ Helps a [Pi](https://pi.dev) agent read a whole step in one codemode script.
 
 Each codemode script costs one model request, which rereads the whole context. Agents that explore code often make one search or one read per script, and keep that habit from their own earlier scripts more than from the rules of their prompt. At the third such script in a row, this extension adds a short note to the result: put the reads of a step in one script, with whole definitions and parallel searches. The note alone still left agents making one read per script, so the next such script does not run: the agent gets the same advice as the reason of the refusal.
 
-The note costs about 50 tokens, and a script with two calls or more, or one that does anything but read, resets the count. Each new prompt resets it too.
+The count uses the calls Pi recorded, not the number of times a tool appears in the source. A batch resets it, even when a loop or helper makes all the calls. So does a new prompt. Before execution, the extension refuses only a direct read, a single definition or a simple search command. When the number of calls depends on the code, the script runs.
 
 ## Install
 
